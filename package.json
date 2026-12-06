@@ -1,0 +1,12 @@
+{
+  "name": "myshop",
+  "version": "1.0.0",
+  "description": "Simple full-stack online shop (Node.js + Express, plain HTML/CSS/JS)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

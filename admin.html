@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MyShop Admin</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a href="/" class="brand">MyShop Admin</a>
+    <nav><a class="link" href="/">Back to shop</a></nav>
+  </header>
+  <main>
+    <p id="denied" hidden>You need to log in as an admin. <a href="/">Go to the shop and log in</a>.</p>
+    <div id="adminArea" hidden>
+      <section class="panel">
+        <h2 id="formTitle">Add a product</h2>
+        <form id="productForm">
+          <div class="form-grid">
+            <label>Name <input id="pName" required></label>
+            <label>Price (₦) <input id="pPrice" type="number" min="0" step="any" required></label>
+            <label>Stock <input id="pStock" type="number" min="0" step="1" required></label>
+            <label>Image link (optional) <input id="pImage" type="url"></label>
+          </div>
+          <label>Description <textarea id="pDesc" rows="2"></textarea></label>
+          <button class="primary" type="submit" id="saveBtn">Add product</button>
+          <button class="link" type="button" id="cancelEdit" hidden>Cancel edit</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Products</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Name</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+          <tbody id="productRows"></tbody>
+        </table></div>
+      </section>
+
+      <section class="panel">
+        <h2>Orders</h2>
+        <div class="table-wrap"><table>
+          <thead><tr><th>Customer</th><th>Items</th><th>Total</th><th>Deliver to</th><th>Status</th></tr></thead>
+          <tbody id="orderRows"></tbody>
+        </table></div>
+      </section>
+    </div>
+  </main>
+  <div id="toast" role="status"></div>
+  <script src="admin.js"></script>
+</body>
+</html>
